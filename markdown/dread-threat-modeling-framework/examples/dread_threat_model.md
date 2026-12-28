@@ -7,7 +7,7 @@
 | **Project Name** | OWASP Juice Shop |
 | **Created At** | 2026-05-31 |
 | **Created By** | Claude Opus 4.6 |
-| **Created With** | DREAD Threat Modeling Framework 4.1 |
+| **Created With** | DREAD Threat Modeling Framework 5.0 |
 
 ## Threat Details
 
@@ -25,7 +25,7 @@
 | **Affected Users** | 10 - All users, including administrators, can be affected. |
 | **Discoverability** | 8 - The vulnerable dependency version is exposed in the public `package.json`, and CVE-2020-15084 is widely detected by SCA tooling. |
 | **CVE** | CVE-2020-15084 |
-| **Exploit Code Maturity** | High |
+| **Exploit Code Maturity** | Attacked |
 | **Exploit Resources** | https://github.com/auth0/express-jwt/security/advisories/GHSA-6g6m-m6h5-w9gf<br>https://nvd.nist.gov/vuln/detail/CVE-2020-15084<br>https://portswigger.net/web-security/jwt |
 
 ### STRIDE-2: Insecure Direct Object Reference in `/rest/basket/:id`
@@ -42,7 +42,7 @@
 | **Affected Users** | 6 - Any customer with an active basket can be affected. |
 | **Discoverability** | 6 - Predictable basket IDs allow straightforward sequential enumeration. |
 | **CVE** | N/A |
-| **Exploit Code Maturity** | High |
+| **Exploit Code Maturity** | Proof-of-Concept |
 | **Exploit Resources** | https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/<br>https://portswigger.net/web-security/access-control/idor |
 
 ## Threat Summary

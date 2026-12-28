@@ -4,7 +4,7 @@ description: Systematically score and prioritize threats using the risk-centric 
 license: MIT
 metadata:
   author: Ivan Sincek
-  version: "4.1"
+  version: "5.0"
   url: https://github.com/ivan-sincek/threat-modeling-agent-skills
 ---
 
@@ -20,11 +20,11 @@ Use the risk-centric DREAD threat modeling framework to systematically score and
 
 ### Step 1 - Score and Prioritize Threats
 
-1. Leverage all the provided threat artifacts and previously identified threats.
+1. Collect the previously identified threats.
 
-2. Leverage any publicly available threat intelligence.
+2. Use all provided threat artifacts and publicly available threat intelligence to inform each score and to identify known vulnerabilities and exploit resources.
 
-3. Systematically score and document each identified threat using the schema defined in the `Output > Threat Details` section.
+3. Score and document each identified threat using the schema defined in the `Output > Threat Details` section.
 
 4. Sort the identified threats in descending order by total score.
 
@@ -44,10 +44,11 @@ See the example output in `examples/dread_threat_model.json`.
 
 Quality assurance:
 
-- Do not add or modify JSON keys.
+- Do not add, remove, or modify JSON keys.
 - Ensure each JSON object follows the defined schema, including key names, ordering, and value formatting.
-- Use `N/A` when a value cannot be determined.
-- Wrap inline code containing backticks with a longer sequence of backticks to preserve inline code formatting.
+- Use `"N/A"` (`["N/A"]` in arrays) when a value is not applicable or cannot be determined.
+- Escape `"` as `\"` and `\` as `\\` in strings to preserve valid JSON formatting.
+- Wrap inline code containing backticks in a longer sequence of backticks, e.g., `` echo `date` ``, to preserve inline code formatting.
 
 ### Metadata
 
@@ -55,29 +56,28 @@ Quality assurance:
 {
   "project_name": "Explicit and concise name of the project.",
   "created_at": "Current date in the format `YYYY-MM-DD`.",
-  "created_by": "Explicit and concise name and version of the model.",
-  "created_with": "Use verbatim: `DREAD Threat Modeling Framework 4.1`."
+  "created_by": "Explicit and concise name and version of the AI model.",
+  "created_with": "Use verbatim: `DREAD Threat Modeling Framework 5.0`."
 }
 ```
 
 ### Threat Details
 
-- Use a scale of 0-10 to score: `damage`, `reproducibility`, `exploitability`, `affected_users`, `discoverability`.
-- Use `# - Explicit, concise, and single-sentence rationale.` to format: `damage`, `reproducibility`, `exploitability`, `affected_users`, `discoverability`.
+- Use `# - Explicit, concise, and single-sentence rationale.`, where `#` is an integer score 0-10, to format: `damage`, `reproducibility`, `exploitability`, `affected_users`, `discoverability`.
 
 ```json
 {
   "id": "Verbatim identifier of the threat.",
   "name": "Verbatim name of the threat.",
-  "severity": "Severity rating based on the total score. Use one of the following: `Critical` (40-50), `High` (25-39), `Medium` (11-24), `Low` (1-10), `Informational` (0).",
-  "total_score": "Sum of the DREAD category scores.",
+  "severity": "Severity rating of the total score: `Critical` (40-50), `High` (25-39), `Medium` (11-24), `Low` (1-10), `Informational` (0).",
+  "total_score": "Sum of the five DREAD category scores.",
   "damage": "How much damage would the threat cause if exploited?",
   "reproducibility": "How easily can the threat be reproduced?",
   "exploitability": "How easily can the threat be exploited?",
   "affected_users": "How many users would the threat affect if exploited?",
   "discoverability": "How easily can the threat be discovered?",
-  "cve": ["Common Vulnerabilities and Exposures identifiers associated with known vulnerabilities in the format `CVE-YYYY-####`."],
-  "exploit_code_maturity": "Maturity rating of the exploit code. Use one of the following: `High`, `Functional`, `Proof-of-Concept`, `Unproven`.",
+  "cve": ["Common Vulnerabilities and Exposures identifiers associated with known vulnerabilities in the format `CVE-YYYY-#`."],
+  "exploit_code_maturity": "Maturity rating of the publicly available exploit code: `Attacked`, `Proof-of-Concept`, `Unreported`.",
   "exploit_resources": ["URLs to publicly available exploit resources, including exploit code."]
 }
 ```
