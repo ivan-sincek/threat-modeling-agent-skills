@@ -2,7 +2,12 @@
 
 Easy-to-use, customizable, high-quality threat modeling skills for AI agents.
 
-Cost-effective skills that deliver zero-shot, actionable results, with support for Markdown and JSON output formats.
+Cost-effective skills that deliver zero-shot, actionable results in Markdown or JSON format.
+
+The skills ship without scripts or threat intelligence sources. To improve the results:
+
+- Add your own scripts to a skill's `scripts` directory and reference them in its `SKILL.md` to make the results more deterministic, e.g., a CVSS 4.0 calculator based on the [CVSS v4.0 reference calculator](https://github.com/RedHatProductSecurity/cvss-v4-calculator) for STRIDE and PASTA.
+- Connect your own threat intelligence sources to your AI agent, e.g., through MCP servers, to enrich the results with known vulnerabilities and exploit resources, especially for DREAD.
 
 My other skills:
 
@@ -50,10 +55,14 @@ My other skills:
 * Copy the contents of the [markdown](https://github.com/ivan-sincek/threat-modeling-agent-skills/tree/main/markdown) directory into your project's `.claude/skills/` directory.
 * Alternatively, manually upload each `SKILL.md` file to your Claude app under `Customize -> Skills`.
 
-Basic prompt:
+Basic prompts:
 
 ```text
 Perform STRIDE threat modeling and save the output to "stride_threat_model.md".
+```
+
+```text
+Perform DREAD threat modeling on "stride_threat_model.md" and save the output to "dread_threat_model.md".
 ```
 
 Advanced prompt:
