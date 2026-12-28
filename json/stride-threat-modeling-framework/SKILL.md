@@ -73,7 +73,7 @@ Quality assurance:
 - Do not add, remove, or modify JSON keys.
 - Ensure each JSON object follows the defined schema, including key names, ordering, and value formatting.
 - Use `"N/A"` (`["N/A"]` in arrays) when a value is not applicable or cannot be determined.
-- Escape `"` as `\"` and `\` as `\\` in strings to preserve valid JSON.
+- Escape `"` as `\"` and `\` as `\\` in strings to preserve valid JSON formatting.
 - Wrap inline code containing backticks in a longer sequence of backticks, e.g., `` echo `date` ``, to preserve inline code formatting.
 
 ### Metadata
