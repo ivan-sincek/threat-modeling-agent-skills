@@ -74,7 +74,7 @@ Quality assurance:
 - Ensure each JSON object follows the defined schema, including key names, ordering, and value formatting.
 - Use `"N/A"` (`["N/A"]` in arrays) when a value is not applicable or cannot be determined.
 - Escape `"` as `\"` and `\` as `\\` in strings to preserve valid JSON.
-- Wrap inline code containing backticks with a longer sequence of backticks to preserve inline code formatting.
+- Wrap inline code containing backticks in a longer sequence of backticks, e.g., `` echo `date` ``, to preserve inline code formatting.
 
 ### Metadata
 
@@ -93,9 +93,9 @@ Quality assurance:
 {
   "id": "Unique identifier in the format `STRIDE-#`.",
   "name": "Explicit, concise, and title-case name in the format `<attack pattern> in <system component>`.",
-  "severity": "Qualitative severity rating of the CVSS base score: `Critical` (9.0-10.0), `High` (7.0-8.9), `Medium` (4.0-6.9), `Low` (0.1-3.9), `Informational` (0.0).",
+  "severity": "Severity rating of the CVSS base score: `Critical` (9.0-10.0), `High` (7.0-8.9), `Medium` (4.0-6.9), `Low` (0.1-3.9), `Informational` (0.0).",
   "cvss": "CVSS base score and vector string of the security impact, after considering the existing security controls, in the format `#.# CVSS:4.0/AV:_/AC:_/AT:_/PR:_/UI:_/VC:_/VI:_/VA:_/SC:_/SI:_/SA:_`. Ensure the base score exactly matches the vector string.",
-  "likelihood": "Likelihood rating of the threat being realized under realistic conditions. Use one of the following: `Very Likely`, `Likely`, `Possible`, `Unlikely`, `Very Unlikely`.",
+  "likelihood": "Likelihood rating of the threat being realized under realistic conditions: `Very Likely`, `Likely`, `Possible`, `Unlikely`, `Very Unlikely`.",
   "summary": "Explicit, concise, and single-sentence summary in the format `[<entry point> in] <system component> [allows <attack pattern>] due to <weakness>, resulting in <security impact>`.",
   "categories": ["STRIDE categories associated with the security impact. Use one or more of the following in this exact order: `Spoofing`, `Tampering`, `Repudiation`, `Information Disclosure`, `Denial of Service`, `Elevation of Privilege`."],
   "attack_scenario": ["Numbered sequence of steps realizing the threat from the entry point to the security impact, tracing attacker-controlled input from source to sink. Each step is a single, explicit, and concise action or state transition in the format `#. Description`, causally linked to the previous step without branching. Include the exact attacker-controlled input and, when available, specific source code references."],
