@@ -20,13 +20,13 @@ Use the risk-centric DREAD threat modeling framework to systematically score and
 
 ### Step 1 - Score and Prioritize Threats
 
-1. Collect the previously identified threats.
+1. Collect the provided threats. Do not identify new threats.
 
-2. Use all provided threat artifacts and publicly available threat intelligence to inform each score and to identify known vulnerabilities and exploit resources.
+2. Use internal and publicly available threat intelligence to inform each score and to identify known vulnerabilities and exploit resources.
 
-3. Score and document each identified threat using the schema defined in the `Output > Threat Details` section.
+3. Score and document each provided threat using the schema defined in the `Output > Threat Details` section.
 
-4. Sort the identified threats in descending order by total score.
+4. Sort the provided threats in descending order by total score.
 
 ## Output (MARKDOWN FORMAT)
 
