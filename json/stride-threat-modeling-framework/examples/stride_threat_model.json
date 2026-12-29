@@ -45,7 +45,7 @@
         "CWE-89"
       ],
       "owasp": [
-        "A03:2021 - Injection"
+        "A05:2025 - Injection"
       ],
       "cve": [
         "N/A"
@@ -91,7 +91,7 @@
         "CWE-78"
       ],
       "owasp": [
-        "A03:2021 - Injection"
+        "A05:2025 - Injection"
       ],
       "cve": [
         "N/A"

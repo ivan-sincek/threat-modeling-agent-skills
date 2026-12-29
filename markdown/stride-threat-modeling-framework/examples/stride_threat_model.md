@@ -27,7 +27,7 @@
 | **Mitigations** | Use parameterized queries (prepared statements) with bound parameters for all database interactions.<br>Implement least-privilege database accounts that cannot access `information_schema` or perform administrative operations.<br>Remove verbose database error messages from HTTP responses.<br>Deploy a Web Application Firewall (WAF) with SQL injection detection rules. |
 | **CAPEC** | CAPEC-66 |
 | **CWE** | CWE-89 |
-| **OWASP** | A03:2021 - Injection |
+| **OWASP** | A05:2025 - Injection |
 | **CVE** | N/A |
 
 ### STRIDE-2: OS Command Injection in `/vulnerabilities/exec/`
@@ -46,7 +46,7 @@
 | **Mitigations** | Replace `shell_exec()` with language-native libraries for network operations (e.g., PHP `socket` functions).<br>Apply `escapeshellarg()` or `escapeshellcmd()` to all user-supplied values passed to system commands.<br>Implement strict allowlist input validation accepting only valid IPv4/IPv6 addresses.<br>Apply principle of least privilege to the web server process user.<br>Deploy a Web Application Firewall (WAF) with OS command injection detection rules. |
 | **CAPEC** | CAPEC-88 |
 | **CWE** | CWE-78 |
-| **OWASP** | A03:2021 - Injection |
+| **OWASP** | A05:2025 - Injection |
 | **CVE** | N/A |
 
 ## Threat Summary

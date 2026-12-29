@@ -105,7 +105,7 @@ Quality assurance:
   "mitigations": ["Preventive, detective, and corrective security controls not yet in place that would partially or fully mitigate the threat. Each security control is a single, explicit, and concise action."],
   "capec": ["Common Attack Pattern Enumeration and Classification identifiers associated with the attack pattern in the format `CAPEC-#`."],
   "cwe": ["Common Weakness Enumeration identifiers associated with the weakness in the format `CWE-#`. Prioritize Variant and Base abstractions."],
-  "owasp": ["OWASP Top Ten identifiers associated with the weakness in the format `_##:YYYY - Name`."],
+  "owasp": ["OWASP Top Ten identifiers associated with the weakness in the format `ID:YYYY - Name`, e.g., `A05:2025 - Injection`. Use only the latest edition of each list."],
   "cve": ["Common Vulnerabilities and Exposures identifiers associated with known vulnerabilities in the format `CVE-YYYY-#`."]
 }
 ```

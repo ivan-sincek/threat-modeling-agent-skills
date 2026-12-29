@@ -104,7 +104,7 @@ Quality assurance:
 | **Mitigations** | Preventive, detective, and corrective security controls not yet in place that would partially or fully mitigate the threat. Each security control is a single, explicit, and concise action. |
 | **CAPEC** | Common Attack Pattern Enumeration and Classification identifiers associated with the attack pattern in the format `CAPEC-#`. |
 | **CWE** | Common Weakness Enumeration identifiers associated with the weakness in the format `CWE-#`. Prioritize Variant and Base abstractions. |
-| **OWASP** | OWASP Top Ten identifiers associated with the weakness in the format `_##:YYYY - Name`. |
+| **OWASP** | OWASP Top Ten identifiers associated with the weakness in the format `ID:YYYY - Name`, e.g., `A05:2025 - Injection`. Use only the latest edition of each list. |
 | **CVE** | Common Vulnerabilities and Exposures identifiers associated with known vulnerabilities in the format `CVE-YYYY-#`. |
 
 ### Threat Summary
