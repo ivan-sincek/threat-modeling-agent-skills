@@ -49,7 +49,7 @@ Use the output of each stage to inform and constrain every subsequent stage.
     - Technologies and dependencies
     - Infrastructure
 
-3. Document the identified elements using the schemas defined in the `Output > Technical Scope` section.
+3. Document the identified elements for which a schema is defined in the `Output > Technical Scope` section.
 
 ### Stage 3 - Decompose the Application
 
@@ -84,7 +84,7 @@ Use the output of each stage to inform and constrain every subsequent stage.
 
 ### Stage 5 - Analyze the Vulnerabilities and Weaknesses
 
-1. Decompose the application into attack trees using the threats identified in Stage 4, where each attack tree represents a single vulnerable system component and its associated threats.
+1. Decompose the application into attack trees using the threats identified in Stage 4, where each attack tree represents a single vulnerable system component and its associated `Critical` and `High` threats.
 
 2. Construct each attack tree as defined in the `Output > Attack Trees` section.
 
@@ -199,7 +199,8 @@ Quality assurance:
 ### Technical Scope
 
 - Use explicit and concise noun-phrase names.
-- Use explicit, concise, and single-sentence motives and descriptions.
+- Use explicit, concise, and single-sentence descriptions and motives.
+- Use paths relative to the project root in: `Files`.
 - Use verbatim version identifiers.
 - Use exactly one value where a cell lists values separated by ` / `.
 
@@ -220,7 +221,7 @@ Quality assurance:
 {
   "id": "`SC-#`",
   "name": "",
-  "type": "`External Entity` / `Process` / `Data Store`",
+  "type": "`Process` / `Data Store`",
   "vulnerable": "`Yes` / `No`",
   "tb": "`TB-#`",
   "description": ""
@@ -234,9 +235,9 @@ Quality assurance:
   "id": "`EP-#`",
   "name": "",
   "authentication": "`Unauthenticated` / `Authenticated`",
-  "authorization": "`None` / `Coarse` / `Fine`",
+  "authorization": "`None` / `Role-Based` / `Resource-Based`",
   "routes": ["`HTTP_METHOD /route`"],
-  "methods": ["`Class.Method()`"],
+  "methods": ["`Class.Method()` / `Module.Function()`"],
   "files": ["`path/to/file`"],
   "sc": "`SC-#`",
   "description": ""
@@ -250,7 +251,7 @@ Quality assurance:
   "id": "`RA-#`",
   "name": "",
   "sensitivity": "`Sensitive` / `Non-Sensitive`",
-  "persistence": "`Persistent` / `Transient` / `Ephemeral`",
+  "persistence": "`Persistent` / `Ephemeral`",
   "encryption": "`None` / `In Transit` / `At Rest` / `Both`",
   "files": ["`path/to/file`"],
   "sc": "`SC-#`",
@@ -354,9 +355,10 @@ Diagramming steps:
     | System Components | `SC#@{ shape: rect, label: "SC-#: Name" }` |
     | Entry Points | `EP#@{ shape: hex, label: "EP-#: Name" }` |
     | Resources and Assets | `RA#@{ shape: das, label: "RA-#: Name" }` |
+    | External Entities | `EE#@{ shape: rounded, label: "EE-#: Name" }` |
     | Actors | `AC#@{ shape: stadium, label: "AC-#: Name" }` |
 
-3. Label data flows using explicit and concise noun-phrase names in the format `#. Name`.
+3. Label data flows using explicit and concise noun-phrase names in the format `#: Name`.
 
 4. Style data flows using distinct and high-contrast colors in the format `linkStyle # stroke: ..., stroke-width: 2px`, where `#` is the zero-based link index.
 
@@ -414,13 +416,15 @@ Diagramming steps:
 
     | Swimlane | Element |
     | --- | --- |
-    | `subgraph SL1["1. Threat Actors"]` | `TA#@{ shape: rect, label: "TA-#: Name<br><i>Motive</i>" }` |
-    | `subgraph SL2["2. Threats"]` | `STRIDE#@{ shape: rect, label: "STRIDE-#: Name<br><i>Severity / Likelihood</i>" }` |
-    | `subgraph SL3["3. Attack Patterns"]` | `CAPEC#@{ shape: rect, label: "CAPEC-#: Name" }` |
-    | `subgraph SL4["4. Weaknesses"]` | `CWE#@{ shape: rect, label: "CWE-#: Name" }` |
-    | `subgraph SL5["5. System Component"]` | `SC#@{ shape: rect, label: "SC-#: Name" }` |
+    | `subgraph SL1["1: Threat Actors"]` | `TA#@{ shape: rect, label: "TA-#: Name<br><i>Motive</i>" }` |
+    | `subgraph SL2["2: Threats"]` | `STRIDE#@{ shape: rect, label: "STRIDE-#: Name<br><i>Severity / Likelihood</i>" }` |
+    | `subgraph SL3["3: Attack Patterns"]` | `CAPEC#@{ shape: rect, label: "CAPEC-#: Name" }` |
+    | `subgraph SL4["4: Weaknesses"]` | `CWE#@{ shape: rect, label: "CWE-#: Name" }` |
+    | `subgraph SL5["5: System Component"]` | `SC#@{ shape: rect, label: "SC-#: Name" }` |
 
-3. Style each link using the color of its associated threat severity in the format `linkStyle # stroke: ..., stroke-width: 2px`, where `#` is the zero-based link index:
+3. Omit an element whose identifier is `N/A`, and link its neighbours directly.
+
+4. Style each link using the color of its associated threat severity in the format `linkStyle # stroke: ..., stroke-width: 2px`, where `#` is the zero-based link index:
 
     | Threat Severity | Color |
     | --- | --- |
