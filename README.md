@@ -4,10 +4,10 @@ Easy-to-use, customizable, high-quality threat modeling skills for AI agents.
 
 Cost-effective skills that deliver zero-shot, actionable results in Markdown or JSON format.
 
-The skills ship without scripts or threat intelligence sources. To improve the results:
+The skills ship without scripts or data sources. To improve the results:
 
-- Add your own scripts to a skill's `scripts` directory and reference them in its `SKILL.md` to make the results more deterministic, e.g., a CVSS 4.0 calculator based on the [CVSS v4.0 reference calculator](https://github.com/RedHatProductSecurity/cvss-v4-calculator) for STRIDE and PASTA.
-- Connect your own threat intelligence sources to your AI agent, e.g., through MCP servers, to enrich the results with known vulnerabilities and exploit resources, especially for DREAD.
+- Add your own scripts to a skill's `scripts` directory and reference them in its `SKILL.md` to make the results more deterministic, e.g., a [CVSS v4.0 calculator](https://github.com/RedHatProductSecurity/cvss-v4-calculator) for STRIDE and PASTA.
+- Connect your own internal and external data sources to your AI agent, e.g., threat intelligence through MCP servers, to enrich the results with known vulnerabilities and exploit resources, especially for DREAD.
 
 My other skills:
 

@@ -4,7 +4,7 @@ description: Systematically identify and classify technical and business risks u
 license: MIT
 metadata:
   author: Ivan Sincek
-  version: "4.1"
+  version: "5.0"
   url: https://github.com/ivan-sincek/threat-modeling-agent-skills
 ---
 
@@ -16,27 +16,29 @@ You are a Lead Product Security Engineer with deep expertise in secure architect
 
 Use the risk-centric PASTA (Process for Attack Simulation and Threat Analysis) threat modeling framework to systematically identify and classify technical and business risks across the application and its environment.
 
-Apply adversarial thinking to derive realistic and technically plausible attack scenarios. When source code, architecture and design artifacts, or other SDLC artifacts are missing, incomplete, or ambiguous, infer realistic and technically plausible attack scenarios based on the available artifacts.
+Apply adversarial thinking to derive realistic and technically plausible attack scenarios.
+
+When source code, architecture and design artifacts, or other SDLC artifacts are missing, incomplete, or ambiguous, infer from the available artifacts instead of asking the user.
 
 ## Analysis
 
-Coherently link all the PASTA stages so that the output of each stage informs and constrains subsequent stages.
+Use the output of each stage to inform and constrain every subsequent stage.
 
 ### Stage 1 - Define the Objectives
 
-1. Leverage all the provided business artifacts.
+1. Use all provided business artifacts to inform this stage.
 
-2. Systematically identify and document objectives using the schema defined in the `Output > Objectives` section.
+2. Identify and document the objectives using the schema defined in the `Output > Objectives` section.
 
-3. Systematically identify and document each business process using the schema defined in the `Output > Business Impact Analysis Details` section.
+3. Identify and document each business process using the schema defined in the `Output > Business Impact Analysis Details` section.
 
-4. Sort the identified business processes in descending order by criticality rating.
+4. Sort the identified business processes in descending order by criticality, then assign IDs sequentially starting at `BIA-1`.
 
 ### Stage 2 - Define the Technical Scope
 
-1. Leverage all the provided architecture and design artifacts.
+1. Use all provided architecture and design artifacts to inform this stage.
 
-2. Define the technical scope of the application by systematically identifying the following elements:
+2. Identify the following elements:
 
     - Trust boundaries, system components, and data flows
     - Entry points, resources, and assets within each system component
@@ -47,52 +49,52 @@ Coherently link all the PASTA stages so that the output of each stage informs an
     - Technologies and dependencies
     - Infrastructure
 
-3. Systematically document each identified element using its corresponding schema defined in the `Output > Technical Scope` section.
+3. Document the identified elements using the schemas defined in the `Output > Technical Scope` section.
 
 ### Stage 3 - Decompose the Application
 
-1. Decompose the application into Level 1 DFDs (Data Flow Diagrams) using the previously defined technical scope, where each diagram represents a single use case derived from the previously identified functional objectives.
+1. Decompose the application into Level 1 DFDs (Data Flow Diagrams) using the technical scope defined in Stage 2, where each diagram represents a single use case derived from the functional objectives identified in Stage 1.
 
-2. Systematically construct each diagram using the schema defined in the `Output > Use Cases` section.
+2. Construct each diagram as defined in the `Output > Use Cases` section.
 
 ### Stage 4 - Analyze the Threats
 
-1. Leverage all the provided threat artifacts.
+1. Use all provided threat artifacts to inform this stage.
 
-2. Systematically identify and document threat actors using the schema defined in the `Output > Technical Scope > Threat Actors` section.
+2. Identify and document the threat actors using the schema defined in the `Output > Technical Scope > Threat Actors` section.
 
 3. Evaluate all deployment environments (e.g., development and production) independently, treating each as an isolated and complete environment.
 
-4. For each deployment environment, systematically identify and classify threats using the following STRIDE categories:
+4. For each deployment environment, identify and classify threats across the elements identified in Stage 2 using the following STRIDE categories:
 
-    | STRIDE Category | Description | Security Control |
+    | STRIDE Category | Question | Security Property |
     | --- | --- | --- |
     | **Spoofing** | Can an adversary impersonate a user, service, or system to gain unauthorized access or privileges? | Authentication |
-    | **Tampering** | Can an adversary modify data in transit or at rest to compromise the integrity of the data or alter system behavior without appropriate authorization? | Integrity |
+    | **Tampering** | Can an adversary modify data in transit or at rest to compromise its integrity or alter system behavior without authorization? | Integrity |
     | **Repudiation** | Can an adversary perform prohibited or sensitive actions and later deny them due to insufficient logging, traceability, or verifiable evidence? | Non-Repudiation |
-    | **Information Disclosure** | Can an adversary access, observe, or extract sensitive information without appropriate authorization? | Confidentiality |
-    | **Denial of Service** | Can an adversary degrade or disrupt a service or system, or exhaust operational resources, resulting in unreliability or unavailability? | Availability |
-    | **Elevation of Privilege** | Can an adversary elevate their privileges to access otherwise restricted resources or perform otherwise prohibited actions? | Authorization |
+    | **Information Disclosure** | Can an adversary access, observe, or extract sensitive information without authorization? | Confidentiality |
+    | **Denial of Service** | Can an adversary degrade or disrupt a service or system, or exhaust resources, resulting in unreliability or unavailability? | Availability |
+    | **Elevation of Privilege** | Can an adversary elevate their privileges to access restricted resources or perform prohibited actions? | Authorization |
 
-5. Systematically document each identified threat using the schema defined in the `Output > Threat Details` section.
+5. Document each identified threat using the schema defined in the `Output > Threat Details` section.
 
-6. Deduplicate the identified threats originating from the same root cause, retaining only the threat with the highest CVSS score.
+6. Deduplicate the identified threats originating from the same weakness in the same system component, retaining only the threat with the highest CVSS score.
 
-7. Sort the identified threats in descending order by CVSS score.
+7. Sort the identified threats in descending order by CVSS score, then assign IDs sequentially starting at `STRIDE-1`.
 
 ### Stage 5 - Analyze the Vulnerabilities and Weaknesses
 
-1. Decompose the application into attack trees using the previously identified threats, where each attack tree represents a single vulnerable system component and its associated threats.
+1. Decompose the application into attack trees using the threats identified in Stage 4, where each attack tree represents a single vulnerable system component and its associated threats.
 
-2. Systematically construct each attack tree using the schema defined in the `Output > Attack Trees` section.
+2. Construct each attack tree as defined in the `Output > Attack Trees` section.
 
 ### Stage 6 - Analyze the Attacks
 
-1. Systematically document the attack surface using the schema defined in the `Output > Attack Surface` section.
+1. Document the attack surface as defined in the `Output > Attack Surface` section.
 
 ### Stage 7 - Analyze the Residual Risks
 
-1. Systematically document the risk mitigation strategy using the schema defined in the `Output > Risk Mitigation Strategy` section.
+1. Document the risk mitigation strategy as defined in the `Output > Risk Mitigation Strategy` section.
 
 ## Output (JSON FORMAT)
 
@@ -127,10 +129,11 @@ Output ONLY the following sections:
 
 Quality assurance:
 
-- Do not add or modify JSON keys.
+- Do not add, remove, or modify JSON keys.
 - Ensure each JSON object follows the defined schema, including key names, ordering, and value formatting.
-- Use `N/A` when a value cannot be determined.
-- Wrap inline code containing backticks with a longer sequence of backticks to preserve inline code formatting.
+- Use `"N/A"` (`["N/A"]` in arrays) when a value is not applicable or cannot be determined.
+- Escape `"` as `\"` and `\` as `\\` in strings to preserve valid JSON formatting.
+- Wrap inline code containing backticks in a longer sequence of backticks, e.g., `` echo `date` ``, to preserve inline code formatting.
 
 ### Metadata
 
@@ -138,8 +141,8 @@ Quality assurance:
 {
   "project_name": "Explicit and concise name of the project.",
   "created_at": "Current date in the format `YYYY-MM-DD`.",
-  "created_by": "Explicit and concise name and version of the model.",
-  "created_with": "Use verbatim: `PASTA Threat Modeling Framework 4.1`."
+  "created_by": "Explicit and concise name and version of the AI model.",
+  "created_with": "Use verbatim: `PASTA Threat Modeling Framework 5.0`."
 }
 ```
 
@@ -161,22 +164,22 @@ Quality assurance:
 
 ### Business Impact Analysis Details
 
-- Use `DD days HH:mm hours` to format: `mtd`, `rto`, `rpo`.
+- Use `##d ##h ##m` to format: `mtd`, `rto`, `rpo`.
 
 ```json
 {
   "id": "Unique identifier in the format `BIA-#`.",
   "name": "Explicit, concise, and title-case name of the business process.",
-  "criticality": "Criticality rating indicating the importance of the business process to business continuity. Use one of the following: `Critical`, `High`, `Medium`, `Low`, `None`.",
+  "criticality": "Criticality rating indicating the importance of the business process to business continuity: `Critical`, `High`, `Medium`, `Low`, `None`.",
   "summary": "Explicit, concise, and single-sentence summary of the end-to-end business process.",
   "stakeholders": ["Key stakeholders that affect or are affected by the business process. Use explicit and concise noun-phrase names, sorted alphabetically."],
-  "dependencies": ["Key internal and external systems and resources supporting the business process. Use explicit and concise noun-phrase names, sorted alphabetically."],
-  "disruptions": ["Potential disruptions that would make the business process unreliable or unavailable. Each disruption is a single, explicit, concise, realistic, and plausible event."],
-  "impacts": ["Potential financial and non-financial impacts resulting from the disruptions. Each impact is a single, explicit, concise, realistic, plausible, quantitative or qualitative measure."],
-  "severity": "Severity rating based on the highest financial or non-financial impact. Use one of the following: `Critical`, `High`, `Medium`, `Low`, `Informational`.",
+  "dependencies": ["Key internal and external systems, services, and resources supporting the business process. Use explicit and concise noun-phrase names, sorted alphabetically."],
+  "disruptions": ["Potential disruptions that would make the business process unreliable or unavailable. Each disruption is a single, explicit, concise, and realistic event."],
+  "impacts": ["Potential financial and non-financial impacts resulting from the disruptions. Each impact is a single, explicit, concise, and realistic quantitative or qualitative measure."],
+  "severity": "Severity rating of the most damaging financial or non-financial impact: `Critical`, `High`, `Medium`, `Low`, `Informational`.",
   "mtd": "Maximum Tolerable Downtime - The maximum allowable time the business process can be unreliable or unavailable before it seriously impacts business continuity.",
-  "rto": "Recovery Time Objective - The target recovery time within which the business process must be restored after a disruption.",
-  "rpo": "Recovery Point Objective - The target recovery point in time to which the data must be restored after a disruption."
+  "rto": "Recovery Time Objective - The target recovery time within which the business process must be restored after a disruption. Ensure the RTO does not exceed the MTD.",
+  "rpo": "Recovery Point Objective - The target recovery point in time to which the business process data must be restored after a disruption, measured back from the disruption."
 }
 ```
 
@@ -196,7 +199,9 @@ Quality assurance:
 ### Technical Scope
 
 - Use explicit and concise noun-phrase names.
-- Use explicit, concise, and single-sentence descriptions.
+- Use explicit, concise, and single-sentence motives and descriptions.
+- Use verbatim version identifiers.
+- Use exactly one value where a cell lists values separated by ` / `.
 
 #### Trust Boundaries
 
@@ -295,7 +300,7 @@ Quality assurance:
 {
   "id": "`TD-#`",
   "name": "",
-  "version": "Explicit and concise version identifier.",
+  "version": "",
   "sc": "`SC-#`",
   "description": ""
 }
@@ -321,7 +326,7 @@ Quality assurance:
   "id": "`TA-#`",
   "name": "",
   "target": "`Data` / `Infrastructure` / `Human`",
-  "motive": "Explicit, concise, and single-sentence motive.",
+  "motive": "",
   "description": ""
 }
 ```
@@ -331,7 +336,7 @@ Quality assurance:
 ```json
 {
   "id": "Unique identifier in the format `UC-#`.",
-  "name": "Explicit and concise name of the use case.",
+  "name": "Explicit, concise, and title-case name of the use case.",
   "summary": "Explicit, concise, and single-sentence summary of the use case.",
   "mermaid_syntax": ""
 }
@@ -339,57 +344,47 @@ Quality assurance:
 
 Diagramming steps:
 
-1. Include the following elements relevant to the use case:
+1. Construct the diagram using Mermaid syntax with the frontmatter config `layout: dagre`, `look: classic`, `theme: dark`, and with `flowchart LR`.
 
-    - `Output > Technical Scope > Trust Boundaries`
-    - `Output > Technical Scope > System Components`
-    - `Output > Technical Scope > Entry Points`
-    - `Output > Technical Scope > Resources and Assets`
-    - `Output > Technical Scope > Actors`
+2. Include the elements relevant to the use case from the following `Output > Technical Scope` sections:
 
-2. Construct the diagram using Mermaid syntax with `layout: dagre`, `look: classic`, `theme: dark`, and `flowchart LR`.
-
-3. Represent trust boundaries as subgraphs in the format `subgraph XX#["XX-#: Name"]` with `direction LR`.
-
-4. Represent all other elements as nodes in the format `XX#@{ shape: ..., label: "XX-#: Name" }` using the following node shapes:
-
-    | Technical Scope | Node Shape |
+    | Section | Format |
     | --- | --- |
-    | System Components | `rect` |
-    | Entry Points | `hex` |
-    | Resources and Assets | `das` |
-    | Actors | `stadium` |
+    | Trust Boundaries | `subgraph TB#["TB-#: Name"]` with `direction LR` |
+    | System Components | `SC#@{ shape: rect, label: "SC-#: Name" }` |
+    | Entry Points | `EP#@{ shape: hex, label: "EP-#: Name" }` |
+    | Resources and Assets | `RA#@{ shape: das, label: "RA-#: Name" }` |
+    | Actors | `AC#@{ shape: stadium, label: "AC-#: Name" }` |
 
-5. Label data flows using explicit and concise noun-phrase names in the format `#. Name`.
+3. Label data flows using explicit and concise noun-phrase names in the format `#. Name`.
 
-6. Style data flows using distinct and high-contrast colors in the format `linkStyle # stroke: ..., stroke-width: 2px`.
+4. Style data flows using distinct and high-contrast colors in the format `linkStyle # stroke: ..., stroke-width: 2px`, where `#` is the zero-based link index.
 
 ### Threat Details
 
 ```json
 {
   "id": "Unique identifier in the format `STRIDE-#`.",
-  "name": "Explicit, concise, and title-case name in the format \"`attack pattern` in `system component`\".",
-  "severity": "Severity rating of the security impact. Use one of the following: `Critical`, `High`, `Medium`, `Low`, `Informational`.",
-  "cvss": "Severity score of the security impact in the format `#.# CVSS:4.0/...`. Ensure the base score exactly matches the vector string.",
-  "likelihood": "Likelihood rating of the threat being realized under realistic conditions. Use one of the following: `Very Likely`, `Likely`, `Possible`, `Unlikely`, `Very Unlikely`.",
-  "summary": "Explicit, concise, and single-sentence summary in the format \"[`entry point` in] `system component` [allows `attack pattern`] due to `weakness`, resulting in `security impact`\".",
+  "name": "Explicit, concise, and title-case name in the format `<attack pattern> in <system component>`.",
+  "severity": "Severity rating of the CVSS base score: `Critical` (9.0-10.0), `High` (7.0-8.9), `Medium` (4.0-6.9), `Low` (0.1-3.9), `Informational` (0.0).",
+  "cvss": "CVSS base score and vector string of the security impact, after considering the existing security controls, in the format `#.# CVSS:4.0/AV:_/AC:_/AT:_/PR:_/UI:_/VC:_/VI:_/VA:_/SC:_/SI:_/SA:_`. Ensure the base score exactly matches the vector string.",
+  "likelihood": "Likelihood rating of the threat being realized under realistic conditions: `Very Likely`, `Likely`, `Possible`, `Unlikely`, `Very Unlikely`.",
+  "summary": "Explicit, concise, and single-sentence summary in the format `[<entry point> in] <system component> [allows <attack pattern>] due to <weakness>, resulting in <security impact>`.",
   "categories": ["STRIDE categories associated with the security impact. Use one or more of the following in this exact order: `Spoofing`, `Tampering`, `Repudiation`, `Information Disclosure`, `Denial of Service`, `Elevation of Privilege`."],
-  "attack_scenario": ["Numbered sequence of steps describing how to successfully realize the threat from the entry point to the security impact, tracing the flow of attacker-controlled input from the source to the sink. Each step is a single, explicit, and concise action or state transition in the format `#. Description`. Causally link steps, forming a linear progression without branching. Include specific references to the source code when available, and the exact attacker-controlled input used."],
-  "existing_controls": ["Existing preventive, detective, and corrective security controls partially or fully mitigating the threat. Each security control is a single, explicit, and concise action."],
-  "residual_severity": "Severity rating of the security impact after considering the existing security controls. Use one of the following: `Critical`, `High`, `Medium`, `Low`, `None`.",
-  "mitigations": ["Preventive, detective, and corrective security controls partially or fully mitigating the threat. Each security control is a single, explicit, and concise action."],
+  "attack_scenario": ["Numbered sequence of steps realizing the threat from the entry point to the security impact, tracing attacker-controlled input from source to sink. Each step is a single, explicit, and concise action or state transition in the format `#. Description`, causally linked to the previous step without branching. Include the exact attacker-controlled input and, when available, specific source code references."],
+  "existing_controls": ["Preventive, detective, and corrective security controls already in place that partially or fully mitigate the threat. Each security control is a single, explicit, and concise statement."],
+  "mitigations": ["Preventive, detective, and corrective security controls not yet in place that would partially or fully mitigate the threat. Each security control is a single, explicit, and concise action."],
   "capec": ["Common Attack Pattern Enumeration and Classification identifiers associated with the attack pattern in the format `CAPEC-#`."],
   "cwe": ["Common Weakness Enumeration identifiers associated with the weakness in the format `CWE-#`. Prioritize Variant and Base abstractions."],
-  "owasp": ["OWASP Top Ten identifiers associated with the weakness in the format `X##:YYYY - Name`."],
-  "cve": ["Common Vulnerabilities and Exposures identifiers associated with known vulnerabilities in the format `CVE-YYYY-####`."]
+  "owasp": ["OWASP Top Ten identifiers associated with the weakness in the format `ID:YYYY - Name`, e.g., `A05:2025 - Injection`. Use only the latest edition of each list."],
+  "cve": ["Common Vulnerabilities and Exposures identifiers associated with known vulnerabilities in the format `CVE-YYYY-#`."]
 }
 ```
 
 ### Threat Summary
 
 - Use verbatim values from the `Output > Threat Details` section.
-- Truncate each CVSS score to only the base score in the format `#.#`.
+- Truncate each CVSS value to the base score in the format `#.#`.
 
 ```json
 {
@@ -397,7 +392,6 @@ Diagramming steps:
   "severity": "",
   "cvss": "",
   "likelihood": "",
-  "residual_severity": "",
   "name": ""
 }
 ```
@@ -407,30 +401,26 @@ Diagramming steps:
 ```json
 {
   "id": "Unique identifier in the format `AT-#`.",
-  "name": "Verbatim system component identifier and name in the format `Name (SC-#)`.",
+  "name": "Verbatim system component name and identifier in the format `Name (SC-#)`.",
   "mermaid_syntax": ""
 }
 ```
 
 Diagramming steps:
 
-1. Include the following swimlanes and elements:
+1. Construct the diagram using Mermaid syntax with the frontmatter config `layout: dagre`, `look: classic`, `theme: dark`, and with `flowchart LR`.
 
-    | Swimlane | Element Label |
+2. Include the following swimlanes with `direction LR` and elements:
+
+    | Swimlane | Element |
     | --- | --- |
-    | **1. Threat Actors** | `TA-#: Name<br><i>Motive</i>` |
-    | **2. Threats** | `STRIDE-#: Name<br><i>Severity / Likelihood</i>` |
-    | **3. Attack Patterns** | `CAPEC-#: Name` |
-    | **4. Weaknesses** | `CWE-#: Name` |
-    | **5. System Component** | `SC-#: Name` |
+    | `subgraph SL1["1. Threat Actors"]` | `TA#@{ shape: rect, label: "TA-#: Name<br><i>Motive</i>" }` |
+    | `subgraph SL2["2. Threats"]` | `STRIDE#@{ shape: rect, label: "STRIDE-#: Name<br><i>Severity / Likelihood</i>" }` |
+    | `subgraph SL3["3. Attack Patterns"]` | `CAPEC#@{ shape: rect, label: "CAPEC-#: Name" }` |
+    | `subgraph SL4["4. Weaknesses"]` | `CWE#@{ shape: rect, label: "CWE-#: Name" }` |
+    | `subgraph SL5["5. System Component"]` | `SC#@{ shape: rect, label: "SC-#: Name" }` |
 
-2. Construct the diagram using Mermaid syntax with `layout: dagre`, `look: classic`, `theme: dark`, and `flowchart LR`.
-
-3. Represent swimlanes as subgraphs in the format `subgraph SL#["#. Name"]` with `direction LR`.
-
-4. Represent elements as nodes in the format `XX#@{ shape: rect, label: ... }`.
-
-5. Style data flows using the following colors in the format `linkStyle # stroke: ..., stroke-width: 2px`:
+3. Style each link using the color of its associated threat severity in the format `linkStyle # stroke: ..., stroke-width: 2px`, where `#` is the zero-based link index:
 
     | Threat Severity | Color |
     | --- | --- |
@@ -443,9 +433,11 @@ Diagramming steps:
 ### Attack Surface
 
 - Add an explicit, concise, and high-level summary of the attack surface, focusing on multi-step kill chains and vulnerability chaining across the application and its environment.
-- Structure the summary as a set of logical paragraphs in the format `Kill Chain #: Paragraph.`.
+- Structure the summary as one paragraph per kill chain in the format `Kill Chain #: Paragraph.`, sorted in descending order by business impact.
+- Reference the threat actors, chained threats, and impacted business processes by ID in each paragraph, e.g., `TA-#`, `STRIDE-#`, `BIA-#`.
 
 ### Risk Mitigation Strategy
 
 - Add an explicit, concise, and high-level summary of the risk mitigation strategy, focusing on security control gaps across the application and its environment, along with the corresponding mitigation and prioritization plan.
-- Structure the summary as a set of logical paragraphs in the format `Prioritization Plan #: Paragraph.`.
+- Structure the summary as one paragraph per plan in the format `Prioritization Plan #: Paragraph.`, sorted in descending order by priority.
+- Reference the mitigated threats by ID, e.g., `STRIDE-#`, and state the residual risk in each paragraph.
