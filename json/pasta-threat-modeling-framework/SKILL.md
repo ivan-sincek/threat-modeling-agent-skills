@@ -78,7 +78,7 @@ Use the output of each stage to inform and constrain every subsequent stage.
 
 5. Document each identified threat using the schema defined in the `Output > Threat Details` section.
 
-6. Deduplicate the identified threats originating from the same weakness in the same system component, retaining only the threat with the highest CVSS score.
+6. Deduplicate the identified threats originating from the same weakness in the same entry point and system component, retaining only the threat with the highest CVSS score.
 
 7. Sort the identified threats in descending order by CVSS score, then assign IDs sequentially starting at `STRIDE-1`.
 
