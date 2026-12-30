@@ -169,7 +169,7 @@ Quality assurance:
 | <!-- Key --> | <!-- Value --> |
 | --- | --- |
 | **ID** | Unique identifier in the format `BIA-#`. |
-| **Name** | Explicit, concise, and title-case name of the business process. |
+| **Name** | Explicit, concise, unique, and title-case name of the business process. |
 | **Criticality** | Criticality rating indicating the importance of the business process to business continuity: `Critical`, `High`, `Medium`, `Low`, `None`. |
 | **Summary** | Explicit, concise, and single-sentence summary of the end-to-end business process. |
 | **Stakeholders** | Key stakeholders that affect or are affected by the business process. Use explicit and concise noun-phrase names, sorted alphabetically. |
@@ -191,7 +191,7 @@ Quality assurance:
 
 ### Technical Scope
 
-- Use explicit and concise noun-phrase names.
+- Use explicit, concise, and unique noun-phrase names.
 - Use explicit, concise, and single-sentence descriptions and motives.
 - Use paths relative to the project root in: `Files`.
 - Use verbatim version identifiers.
@@ -260,7 +260,7 @@ Quality assurance:
 
 ### Use Cases
 
-- Use an explicit, concise, and title-case name of the use case.
+- Use an explicit, concise, unique, and title-case name of the use case.
 
 Diagramming steps:
 

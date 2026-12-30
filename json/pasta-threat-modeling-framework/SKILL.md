@@ -169,7 +169,7 @@ Quality assurance:
 ```json
 {
   "id": "Unique identifier in the format `BIA-#`.",
-  "name": "Explicit, concise, and title-case name of the business process.",
+  "name": "Explicit, concise, unique, and title-case name of the business process.",
   "criticality": "Criticality rating indicating the importance of the business process to business continuity: `Critical`, `High`, `Medium`, `Low`, `None`.",
   "summary": "Explicit, concise, and single-sentence summary of the end-to-end business process.",
   "stakeholders": ["Key stakeholders that affect or are affected by the business process. Use explicit and concise noun-phrase names, sorted alphabetically."],
@@ -198,7 +198,7 @@ Quality assurance:
 
 ### Technical Scope
 
-- Use explicit and concise noun-phrase names.
+- Use explicit, concise, and unique noun-phrase names.
 - Use explicit, concise, and single-sentence descriptions and motives.
 - Use paths relative to the project root in: `Files`.
 - Use verbatim version identifiers.
@@ -336,7 +336,7 @@ Quality assurance:
 ```json
 {
   "id": "Unique identifier in the format `UC-#`.",
-  "name": "Explicit, concise, and title-case name of the use case.",
+  "name": "Explicit, concise, unique, and title-case name of the use case.",
   "summary": "Explicit, concise, and single-sentence summary of the use case.",
   "mermaid_syntax": ""
 }
