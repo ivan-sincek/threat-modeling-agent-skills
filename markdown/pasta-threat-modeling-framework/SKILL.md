@@ -149,7 +149,7 @@ Quality assurance:
 ### Objectives
 
 - Use explicit, concise, and high-level objectives.
-- Use `<br>` to separate objectives.
+- Use `<br>` to separate values in: `Business`, `Financial`, `Functional`, `Operational`, `Security`, `Risk`, `Compliance`.
 
 | <!-- Key --> | <!-- Value --> |
 | --- | --- |
