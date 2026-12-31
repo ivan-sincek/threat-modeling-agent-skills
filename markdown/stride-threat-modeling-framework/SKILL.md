@@ -71,9 +71,10 @@ See the example output in `examples/stride_threat_model.md`.
 Quality assurance:
 
 - Do not add, remove, or modify Markdown elements.
-- Ensure each table follows the defined schema, including key names, ordering, orientation, and value formatting.
+- Ensure each Markdown table follows the defined schema, including key names, ordering, orientation, and value formatting.
 - Use `N/A` when a value is not applicable or cannot be determined.
-- Escape `|` as `\|` in table cells to preserve table formatting.
+- Use file paths relative to the project root.
+- Escape `|` as `\|` in table cells to preserve Markdown formatting.
 - Wrap inline code containing backticks in a longer sequence of backticks, e.g., `` echo `date` ``, to preserve inline code formatting.
 
 ### Metadata
