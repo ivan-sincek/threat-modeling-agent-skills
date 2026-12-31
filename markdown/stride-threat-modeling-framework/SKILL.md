@@ -111,7 +111,7 @@ Quality assurance:
 ### Threat Summary
 
 - Use verbatim values from the `Output > Threat Details` section.
-- Truncate each CVSS value to the base score in the format `#.#`.
+- Truncate each `CVSS` value to the base score in the format `#.#`.
 
 | ID | Severity | CVSS | Likelihood | Name |
 | --- | --- | --- | --- | --- |

@@ -385,7 +385,7 @@ Diagramming steps:
 ### Threat Summary
 
 - Use verbatim values from the `Output > Threat Details` section.
-- Truncate each CVSS value to the base score in the format `#.#`.
+- Truncate each `cvss` value to the base score in the format `#.#`.
 
 ```json
 {
@@ -427,11 +427,8 @@ Diagramming steps:
 
     | Threat Severity | Color |
     | --- | --- |
-    | Critical | `#A50000` |
-    | High | `#FF0000` |
-    | Medium | `#FFA500` |
-    | Low | `#00FF00` |
-    | Informational | `#00A5FF` |
+    | `Critical` | `#A50000` |
+    | `High` | `#FF0000` |
 
 ### Attack Surface
 
