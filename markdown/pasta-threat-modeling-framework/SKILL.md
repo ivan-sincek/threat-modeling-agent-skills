@@ -131,9 +131,10 @@ Output ONLY the following sections:
 Quality assurance:
 
 - Do not add, remove, or modify Markdown elements.
-- Ensure each table follows the defined schema, including key names, ordering, orientation, and value formatting.
+- Ensure each Markdown table follows the defined schema, including key names, ordering, orientation, and value formatting.
 - Use `N/A` when a value is not applicable or cannot be determined.
-- Escape `|` as `\|` in table cells to preserve table formatting.
+- Use file paths relative to the project root.
+- Escape `|` as `\|` in table cells to preserve Markdown formatting.
 - Wrap inline code containing backticks in a longer sequence of backticks, e.g., `` echo `date` ``, to preserve inline code formatting.
 
 ### Metadata
@@ -162,6 +163,7 @@ Quality assurance:
 
 ### Business Impact Analysis Details
 
+- Use explicit and concise noun-phrase names, sorted alphabetically, in: `Stakeholders`, `Dependencies`.
 - Use ` / ` to separate values in: `Stakeholders`, `Dependencies`.
 - Use `<br>` to separate values in: `Disruptions`, `Impacts`.
 - Use `##d ##h ##m` to format: `MTD`, `RTO`, `RPO`.
@@ -172,11 +174,10 @@ Quality assurance:
 | **Name** | Explicit, concise, unique, and title-case name of the business process. |
 | **Criticality** | Criticality rating indicating the importance of the business process to business continuity: `Critical`, `High`, `Medium`, `Low`, `None`. |
 | **Summary** | Explicit, concise, and single-sentence summary of the end-to-end business process. |
-| **Stakeholders** | Key stakeholders that affect or are affected by the business process. Use explicit and concise noun-phrase names, sorted alphabetically. |
-| **Dependencies** | Key internal and external systems, services, and resources supporting the business process. Use explicit and concise noun-phrase names, sorted alphabetically. |
+| **Stakeholders** | Key stakeholders that affect or are affected by the business process. |
+| **Dependencies** | Key internal and external systems, services, and resources supporting the business process. |
 | **Disruptions** | Potential disruptions that would make the business process unreliable or unavailable. Each disruption is a single, explicit, concise, and realistic event. |
 | **Impacts** | Potential financial and non-financial impacts resulting from the disruptions. Each impact is a single, explicit, concise, and realistic quantitative or qualitative measure. |
-| **Severity** | Severity rating of the most damaging financial or non-financial impact: `Critical`, `High`, `Medium`, `Low`, `Informational`. |
 | **MTD** | Maximum Tolerable Downtime - The maximum allowable time the business process can be unreliable or unavailable before it seriously impacts business continuity. |
 | **RTO** | Recovery Time Objective - The target recovery time within which the business process must be restored after a disruption. Ensure the RTO does not exceed the MTD. |
 | **RPO** | Recovery Point Objective - The target recovery point in time to which the business process data must be restored after a disruption, measured back from the disruption. |
@@ -193,7 +194,6 @@ Quality assurance:
 
 - Use explicit, concise, and unique noun-phrase names.
 - Use explicit, concise, and single-sentence descriptions and motives.
-- Use paths relative to the project root in: `Files`.
 - Use verbatim version identifiers.
 - Use exactly one value where a cell lists values separated by ` / `.
 - Use `<br>` to separate values in: `Routes`, `Methods`, `Files`.
@@ -202,61 +202,61 @@ Quality assurance:
 
 | ID | Name | Type | Description |
 | --- | --- | --- | --- |
-| `TB-#` | --- | `External` / `DMZ` / `Internal` | --- |
+| TB-# | --- | External / DMZ / Internal | --- |
 
 #### System Components
 
 | ID | Name | Type | TB | Description |
 | --- | --- | --- | --- | --- |
-| `SC-#` | --- | `Process` / `Data Store` | `TB-#` | --- |
+| SC-# | --- | Process / Data Store | TB-# | --- |
 
 #### Entry Points
 
 | ID | Name | Authentication | Authorization | Routes | Methods | Files | SC | Description |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `EP-#` | --- | `Unauthenticated` / `Authenticated` | `None` / `Role-Based` / `Resource-Based` | `HTTP_METHOD /route` | `Class.Method()` / `Module.Function()` | `path/to/file` | `SC-#` | --- |
+| EP-# | --- | Unauthenticated / Authenticated | None / Role-Based / Resource-Based | HTTP_METHOD /route | Class.Method() / Module.Function() | path/to/file | SC-# | --- |
 
 #### Resources and Assets
 
 | ID | Name | Sensitivity | Persistence | Encryption | Files | SC | Description |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `RA-#` | --- | `Sensitive` / `Non-Sensitive` | `Persistent` / `Ephemeral` | `None` / `In Transit` / `At Rest` / `Both` | `path/to/file` | `SC-#` | --- |
+| RA-# | --- | Sensitive / Non-Sensitive | Persistent / Ephemeral | None / In Transit / At Rest / Both | path/to/file | SC-# | --- |
 
 #### External Entities
 
 | ID | Name | Direction | Authentication | TB | Description |
 | --- | --- | --- | --- | --- | --- |
-| `EE-#` | --- | `Inbound` / `Outbound` / `Bidirectional` | `None` / `Basic` / `API Key` / `Request Signing` / `OAuth` / `Other` | `TB-#` | --- |
+| EE-# | --- | Inbound / Outbound / Bidirectional | None / Basic / API Key / Request Signing / OAuth / Other | TB-# | --- |
 
 #### Roles
 
 | ID | Name | Privilege | Description |
 | --- | --- | --- | --- |
-| `RO-#` | --- | `Critical` / `High` / `Medium` / `Low` / `None` | --- |
+| RO-# | --- | Critical / High / Medium / Low / None | --- |
 
 #### Actors
 
 | ID | Name | Type | RO | Description |
 | --- | --- | --- | --- | --- |
-| `AC-#` | --- | `Human` / `Service` / `System` | `RO-#` | --- |
+| AC-# | --- | Human / Service / System | RO-# | --- |
 
 #### Technologies and Dependencies
 
 | ID | Name | Version | SC | Description |
 | --- | --- | --- | --- | --- |
-| `TD-#` | --- | --- | `SC-#` | --- |
+| TD-# | --- | --- | SC-# | --- |
 
 #### Infrastructure
 
 | ID | Name | Type | Compute | TB | Description |
 | --- | --- | --- | --- | --- | --- |
-| `IF-#` | --- | `Cloud` / `Hybrid` / `On-Premises` | `Serverless` / `Container` / `VM` / `Bare Metal` / `Other` | `TB-#` | --- |
+| IF-# | --- | Cloud / Hybrid / On-Premises | Serverless / Container / VM / Bare Metal / Other | TB-# | --- |
 
 #### Threat Actors
 
 | ID | Name | Target | Motive | Description |
 | --- | --- | --- | --- | --- |
-| `TA-#` | --- | `Data` / `Infrastructure` / `Human` | --- | --- |
+| TA-# | --- | Data / Infrastructure / Human | --- | --- |
 
 ### Use Cases
 

@@ -132,6 +132,7 @@ Quality assurance:
 - Do not add, remove, or modify JSON keys.
 - Ensure each JSON object follows the defined schema, including key names, ordering, and value formatting.
 - Use `"N/A"` (`["N/A"]` in arrays) when a value is not applicable or cannot be determined.
+- Use file paths relative to the project root.
 - Escape `"` as `\"` and `\` as `\\` in strings to preserve valid JSON formatting.
 - Wrap inline code containing backticks in a longer sequence of backticks, e.g., `` echo `date` ``, to preserve inline code formatting.
 
@@ -164,6 +165,7 @@ Quality assurance:
 
 ### Business Impact Analysis Details
 
+- Use explicit and concise noun-phrase names, sorted alphabetically, in: `stakeholders`, `dependencies`.
 - Use `##d ##h ##m` to format: `mtd`, `rto`, `rpo`.
 
 ```json
@@ -172,11 +174,10 @@ Quality assurance:
   "name": "Explicit, concise, unique, and title-case name of the business process.",
   "criticality": "Criticality rating indicating the importance of the business process to business continuity: `Critical`, `High`, `Medium`, `Low`, `None`.",
   "summary": "Explicit, concise, and single-sentence summary of the end-to-end business process.",
-  "stakeholders": ["Key stakeholders that affect or are affected by the business process. Use explicit and concise noun-phrase names, sorted alphabetically."],
-  "dependencies": ["Key internal and external systems, services, and resources supporting the business process. Use explicit and concise noun-phrase names, sorted alphabetically."],
+  "stakeholders": ["Key stakeholders that affect or are affected by the business process."],
+  "dependencies": ["Key internal and external systems, services, and resources supporting the business process."],
   "disruptions": ["Potential disruptions that would make the business process unreliable or unavailable. Each disruption is a single, explicit, concise, and realistic event."],
   "impacts": ["Potential financial and non-financial impacts resulting from the disruptions. Each impact is a single, explicit, concise, and realistic quantitative or qualitative measure."],
-  "severity": "Severity rating of the most damaging financial or non-financial impact: `Critical`, `High`, `Medium`, `Low`, `Informational`.",
   "mtd": "Maximum Tolerable Downtime - The maximum allowable time the business process can be unreliable or unavailable before it seriously impacts business continuity.",
   "rto": "Recovery Time Objective - The target recovery time within which the business process must be restored after a disruption. Ensure the RTO does not exceed the MTD.",
   "rpo": "Recovery Point Objective - The target recovery point in time to which the business process data must be restored after a disruption, measured back from the disruption."
@@ -200,7 +201,6 @@ Quality assurance:
 
 - Use explicit, concise, and unique noun-phrase names.
 - Use explicit, concise, and single-sentence descriptions and motives.
-- Use paths relative to the project root in: `Files`.
 - Use verbatim version identifiers.
 - Use exactly one value where a cell lists values separated by ` / `.
 
@@ -208,9 +208,9 @@ Quality assurance:
 
 ```json
 {
-  "id": "`TB-#`",
+  "id": "TB-#",
   "name": "",
-  "type": "`External` / `DMZ` / `Internal`",
+  "type": "External / DMZ / Internal",
   "description": ""
 }
 ```
@@ -219,10 +219,10 @@ Quality assurance:
 
 ```json
 {
-  "id": "`SC-#`",
+  "id": "SC-#",
   "name": "",
-  "type": "`Process` / `Data Store`",
-  "tb": "`TB-#`",
+  "type": "Process / Data Store",
+  "tb": "TB-#",
   "description": ""
 }
 ```
@@ -231,14 +231,14 @@ Quality assurance:
 
 ```json
 {
-  "id": "`EP-#`",
+  "id": "EP-#",
   "name": "",
-  "authentication": "`Unauthenticated` / `Authenticated`",
-  "authorization": "`None` / `Role-Based` / `Resource-Based`",
-  "routes": ["`HTTP_METHOD /route`"],
-  "methods": ["`Class.Method()` / `Module.Function()`"],
-  "files": ["`path/to/file`"],
-  "sc": "`SC-#`",
+  "authentication": "Unauthenticated / Authenticated",
+  "authorization": "None / Role-Based / Resource-Based",
+  "routes": ["HTTP_METHOD /route"],
+  "methods": ["Class.Method() / Module.Function()"],
+  "files": ["path/to/file"],
+  "sc": "SC-#",
   "description": ""
 }
 ```
@@ -247,13 +247,13 @@ Quality assurance:
 
 ```json
 {
-  "id": "`RA-#`",
+  "id": "RA-#",
   "name": "",
-  "sensitivity": "`Sensitive` / `Non-Sensitive`",
-  "persistence": "`Persistent` / `Ephemeral`",
-  "encryption": "`None` / `In Transit` / `At Rest` / `Both`",
-  "files": ["`path/to/file`"],
-  "sc": "`SC-#`",
+  "sensitivity": "Sensitive / Non-Sensitive",
+  "persistence": "Persistent / Ephemeral",
+  "encryption": "None / In Transit / At Rest / Both",
+  "files": ["path/to/file"],
+  "sc": "SC-#",
   "description": ""
 }
 ```
@@ -262,11 +262,11 @@ Quality assurance:
 
 ```json
 {
-  "id": "`EE-#`",
+  "id": "EE-#",
   "name": "",
-  "direction": "`Inbound` / `Outbound` / `Bidirectional`",
-  "authentication": "`None` / `Basic` / `API Key` / `Request Signing` / `OAuth` / `Other`",
-  "tb": "`TB-#`",
+  "direction": "Inbound / Outbound / Bidirectional",
+  "authentication": "None / Basic / API Key / Request Signing / OAuth / Other",
+  "tb": "TB-#",
   "description": ""
 }
 ```
@@ -275,9 +275,9 @@ Quality assurance:
 
 ```json
 {
-  "id": "`RO-#`",
+  "id": "RO-#",
   "name": "",
-  "privilege": "`Critical` / `High` / `Medium` / `Low` / `None`",
+  "privilege": "Critical / High / Medium / Low / None",
   "description": ""
 }
 ```
@@ -286,10 +286,10 @@ Quality assurance:
 
 ```json
 {
-  "id": "`AC-#`",
+  "id": "AC-#",
   "name": "",
-  "type": "`Human` / `Service` / `System`",
-  "ro": "`RO-#`",
+  "type": "Human / Service / System",
+  "ro": "RO-#",
   "description": ""
 }
 ```
@@ -298,10 +298,10 @@ Quality assurance:
 
 ```json
 {
-  "id": "`TD-#`",
+  "id": "TD-#",
   "name": "",
   "version": "",
-  "sc": "`SC-#`",
+  "sc": "SC-#",
   "description": ""
 }
 ```
@@ -310,11 +310,11 @@ Quality assurance:
 
 ```json
 {
-  "id": "`IF-#`",
+  "id": "IF-#",
   "name": "",
-  "type": "`Cloud` / `Hybrid` / `On-Premises`",
-  "compute": "`Serverless` / `Container` / `VM` / `Bare Metal` / `Other`",
-  "tb": "`TB-#`",
+  "type": "Cloud / Hybrid / On-Premises",
+  "compute": "Serverless / Container / VM / Bare Metal / Other",
+  "tb": "TB-#",
   "description": ""
 }
 ```
@@ -323,9 +323,9 @@ Quality assurance:
 
 ```json
 {
-  "id": "`TA-#`",
+  "id": "TA-#",
   "name": "",
-  "target": "`Data` / `Infrastructure` / `Human`",
+  "target": "Data / Infrastructure / Human",
   "motive": "",
   "description": ""
 }
