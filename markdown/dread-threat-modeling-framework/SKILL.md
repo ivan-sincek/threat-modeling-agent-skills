@@ -22,7 +22,7 @@ Use the risk-centric DREAD threat modeling framework to systematically score and
 
 1. Collect the provided threats. Do not identify new threats.
 
-2. Use internal and publicly available threat intelligence to inform each score and to identify known vulnerabilities and exploit resources.
+2. Search internal and publicly available data sources for threat intelligence to inform each score and to identify known vulnerabilities and exploit resources.
 
 3. Score and document each provided threat using the schema defined in the `Output > Threat Details` section.
 
