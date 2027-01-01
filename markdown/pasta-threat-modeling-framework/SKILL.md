@@ -195,7 +195,6 @@ Quality assurance:
 - Use explicit, concise, and unique noun-phrase names.
 - Use explicit, concise, and single-sentence descriptions and motives.
 - Use verbatim version identifiers.
-- Use exactly one value where a cell lists values separated by ` / `.
 - Use `<br>` to separate values in: `Routes`, `Methods`, `Files`.
 
 #### Trust Boundaries
